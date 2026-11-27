@@ -50,6 +50,7 @@ public class HabitualModeChoiceCalibration implements ModelComponent {
     public HabitualModeChoiceCalibration(DataSet dataSet) {
         this.dataSet = dataSet;
     }
+    //TODO check the reader and see whether the calibration factors are read properly and used in a normal model run. *** Nawidullah 13.11.2026
 
     @Override
     public void setup() {

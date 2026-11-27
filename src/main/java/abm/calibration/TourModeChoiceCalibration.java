@@ -29,6 +29,9 @@ import java.util.stream.Collectors;
 import static abm.io.input.CalibrationZoneToRegionTypeReader.getRegionForZone;
 
 public class TourModeChoiceCalibration implements ModelComponent {
+
+    //TODO check the reader and see whether the calibration factors are read properly and used in a normal model run. *** Nawidullah 13.11.2026
+
     //Todo define a few calibration parameters
     static Logger logger = Logger.getLogger(TourModeChoiceCalibration.class);
 
@@ -37,8 +40,8 @@ public class TourModeChoiceCalibration implements ModelComponent {
 
     double stepSize = 1.00;
     String inputFolder = AbitResources.instance.getString("tour.mode.coef.output");
-    String tourModeObjectivesPath = AbitResources.instance.getString("tour.mode.calibration.objectives");
     String workTourModeObjectivesPath = AbitResources.instance.getString("tour.mode.calibration.objectives.work");
+    String discretionaryTourModeObjectivesPath = AbitResources.instance.getString("tour.mode.calibration.objectives.discretionary");
 
     DataSet dataSet;
     Map<String, Map<Purpose, Map<DayOfWeek, Map<Mode, Double>>>> objectiveTourModeShare = new HashMap<>();
@@ -379,7 +382,7 @@ public class TourModeChoiceCalibration implements ModelComponent {
     private void readObjectiveValues() {
         readWorkObjectives(Path.of(workTourModeObjectivesPath));
 
-        readDiscretionaryObjectives(Path.of(tourModeObjectivesPath));
+        readDiscretionaryObjectives(Path.of(discretionaryTourModeObjectivesPath));
     }
 
     private void readWorkObjectives(Path objectiveFile) {
